@@ -1,6 +1,6 @@
 # Plainfuture
 
-Technology explained clearly for everyone. Learn the foundations of quantum computing, cybersecurity, AI and robotics—without a technical background.
+Learn the foundations of quantum computing, cybersecurity, AI and robotics—without a technical background.
 
 Plainfuture is a beginner-friendly website for curious people who want to understand how emerging technology works. The lessons focus on clear explanations, practical examples and essential concepts rather than advanced math or code.
 
