@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to spot a phishing email | Plainfuture</title>
+  <meta name="description" content="Find the five warning signs in a made-up scam email, and learn what to do if you've already clicked.">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-subject="cyber">
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../../index.html">Plainfuture</a>
+      <nav aria-label="Subjects">
+        <a href="../../lessons/quantum-computing/what-is-a-qubit.html">Quantum computing</a>
+        <a href="../../lessons/cybersecurity/how-to-spot-a-phishing-email.html" aria-current="page">Cybersecurity</a>
+        <a href="../../lessons/ai/how-chatbots-come-up-with-answers.html">AI</a>
+        <a href="../../lessons/robotics/how-robots-sense-the-world.html">Robotics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="lesson-top">
+      <div class="wrap">
+        <div>
+          <h1>How do you spot a phishing email?</h1>
+          <p class="short-answer">A phishing email pretends to come from someone you trust so that you'll click, pay or hand over a password. Don't rely on bad spelling to give it away. Look for a message you didn't expect that rushes you toward a link.</p>
+        </div>
+        <img src="../../images/cybersecurity.svg" alt="An envelope caught on a fishing hook." width="400" height="300">
+      </div>
+    </div>
+
+    <section class="wrap part">
+      <h2>It's aimed at you, not your computer</h2>
+      <div class="part-text">
+        <p>Most scams don't need clever hacking. It's easier to get someone to type their password into a fake page than to break into the real one. So the scammer writes a believable story: a missed delivery, a locked account, a refund. Then they send it to thousands of people and wait.</p>
+        <p class="word"><dfn>phishing</dfn> <span>Pretending to be someone you trust to get your money, passwords or personal details.</span></p>
+      </div>
+    </section>
+
+    <section class="try" id="try">
+      <div class="wrap">
+        <h2>Find what's wrong with this email</h2>
+        <p class="how">Both the email and the company are made up. Select anything that looks suspicious. There are five warning signs, and not everything you can select is one.</p>
+        <noscript><p class="needs-js">This activity needs JavaScript turned on.</p></noscript>
+        <div class="bench email-bench">
+          <div class="email">
+            <div class="email-head">
+              <p>From: Parcelwell Support <button type="button" class="spot" data-clue="sender">help@parcelwell-redelivery.example</button></p>
+              <p>Subject: <strong>We couldn't deliver your package</strong></p>
+            </div>
+            <div class="email-body">
+              <p><button type="button" class="spot logo" data-clue="logo">Parcelwell</button></p>
+              <p><button type="button" class="spot" data-clue="greeting">Dear customer,</button></p>
+              <p>We tried to deliver your package today, but the address was incomplete. <button type="button" class="spot" data-clue="deadline">Confirm your details within 2 hours or it will be sent back.</button></p>
+              <p><button type="button" class="spot" data-clue="payment">A $1.95 redelivery fee applies. Please have your card ready.</button></p>
+              <p><button type="button" class="spot fake-button" data-clue="link">Confirm my address</button></p>
+              <p id="link-target" hidden>This button leads to: <strong class="address">parcelwell.example.track-77.example/pay</strong></p>
+              <p><button type="button" class="spot small" data-clue="footer">Parcelwell Delivery, Customer Care Team. Please do not reply to this email.</button></p>
+            </div>
+          </div>
+          <div>
+            <h3>Warning signs you've found</h3>
+            <p class="status" id="email-status" role="status" style="margin-top:0.75rem">Found 0 of 5.</p>
+            <ul class="clues" id="clue-list"></ul>
+            <button class="button quiet" type="button" id="reveal" style="margin-top:1rem">Show me the rest</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>How to read a web address</h2>
+      <div class="part-text">
+        <p>Scammers put a familiar name somewhere in the address and hope you'll stop reading there. To see who really owns a site, find the first single slash, then look at the last two pieces before it.</p>
+        <p class="address"><mark>parcelwell.example</mark>/track</p>
+        <p>This one belongs to Parcelwell.</p>
+        <p class="address">parcelwell.example.<mark>track-77.example</mark>/pay</p>
+        <p>This one belongs to track-77.example, whoever that is. The Parcelwell part is decoration.</p>
+        <p class="word"><dfn>domain</dfn> <span>The part of a web address that shows who owns the site.</span></p>
+        <p>Some countries use a longer ending, such as .co.uk or .com.au. There, look at the last three pieces.</p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Three questions to ask</h2>
+      <div class="part-text">
+        <ul>
+          <li>Was I expecting this?</li>
+          <li>Is it rushing me?</li>
+          <li>Does it want me to click, pay, sign in or open something?</li>
+        </ul>
+        <p>If the answers worry you, don't use anything in the message, including its phone number. Get there your own way: open the company's app, type the address you already know, or call the number on the back of your card.</p>
+        <p>Perfect spelling isn't a good sign anymore. Scammers can use AI tools to write clean, convincing messages.</p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>If you already clicked</h2>
+      <div class="part-text">
+        <p>It happens to careful people. Acting quickly helps a lot.</p>
+        <ol>
+          <li>If you typed a password, change it on the real site. Change it anywhere else you've used it too.</li>
+          <li>Turn on two-step verification, so a stolen password isn't enough to get in.</li>
+          <li>If you gave card or bank details, call your bank on the number printed on your card.</li>
+          <li>If you opened a file, update your security software and run a scan.</li>
+          <li>In the US, if you shared your Social Security, card or bank account number, go to <a href="https://www.identitytheft.gov/">IdentityTheft.gov</a> for steps that fit what was taken.</li>
+        </ol>
+        <p class="word"><dfn>multi-factor authentication</dfn> <span>The formal name for two-step verification: a password plus a second proof that it's you, such as a code.</span></p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Where to report it</h2>
+      <div class="part-text">
+        <p>In the US, forward phishing emails to <strong>reportphishing@apwg.org</strong> and scam texts to <strong>7726</strong>, which spells SPAM. You can also report any attempt at <a href="https://reportfraud.ftc.gov/">ReportFraud.ftc.gov</a>. Then delete the message.</p>
+        <p>In other countries, search for your government's cybersecurity or consumer protection agency.</p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Check yourself</h2>
+      <div class="part-text">
+        <noscript><p>These questions need JavaScript turned on.</p></noscript>
+        <fieldset class="question">
+          <legend>An email from your bank has the right logo and no spelling mistakes. Is it safe?</legend>
+          <label><input type="radio" name="q1" data-why="Copying a logo takes seconds."> Yes, scammers can't copy a bank's logo</label>
+          <label><input type="radio" name="q1" data-right data-why="Logos and good spelling are easy to fake. What it asks you to do matters more."> You can't tell from that</label>
+          <label><input type="radio" name="q1" data-why="Many don't, especially now that AI tools can write them."> Yes, scam emails always have spelling mistakes</label>
+          <p class="verdict" role="status"></p>
+        </fieldset>
+        <fieldset class="question">
+          <legend>Which of these addresses belongs to Parcelwell, whose site is parcelwell.example?</legend>
+          <label><input type="radio" name="q2" data-why="The hyphen makes it a completely different site."> parcelwell-help.example</label>
+          <label><input type="radio" name="q2" data-why="The last two pieces are login-now.example, so that's who owns it."> parcelwell.example.login-now.example</label>
+          <label><input type="radio" name="q2" data-right data-why="The last two pieces before the first slash are parcelwell.example."> parcelwell.example/login</label>
+          <p class="verdict" role="status"></p>
+        </fieldset>
+        <fieldset class="question">
+          <legend>A text says your account will be locked in one hour. What should you do first?</legend>
+          <label><input type="radio" name="q3" data-right data-why="If there's a real problem, you'll see it there."> Open the company's app or type its address yourself</label>
+          <label><input type="radio" name="q3" data-why="The deadline is there to stop you from thinking."> Tap the link quickly, before the hour is up</label>
+          <label><input type="radio" name="q3" data-why="A scammer will happily say yes, and now knows that your number works."> Reply to ask if it's real</label>
+          <p class="verdict" role="status"></p>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Where this comes from</h2>
+      <div class="part-text">
+        <ul class="sources">
+          <li><a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams">How to Recognize and Avoid Phishing Scams</a>, from the US Federal Trade Commission</li>
+          <li><a href="https://www.aarp.org/money/scams-fraud/phishing/">Phishing scams</a>, from AARP, including how scammers now use AI</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" data-subject="ai" aria-label="Next lesson">
+      <a class="wrap" href="../../lessons/ai/how-chatbots-come-up-with-answers.html">Next lesson: AI <strong>How does a chatbot come up with its answers?</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Plainfuture explains emerging technology to people without a technical background.</p>
+      <p><a href="https://github.com/v-nguyenqc/plainfuture/issues">Report a mistake or a confusing explanation</a></p>
+    </div>
+  </footer>
+
+  <script src="../../js/quiz.js"></script>
+  <script src="../../js/phishing.js"></script>
+</body>
+</html>

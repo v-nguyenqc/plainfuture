@@ -1,0 +1,313 @@
+/* Plainfuture
+   One ink colour everywhere, plus one flat colour per subject.
+   Two typefaces with two jobs:
+     Atkinson Hyperlegible Next  everything written in plain words
+     STIX Two Text               expert words only, the way a textbook would print them */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("../fonts/stix-two-text.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #1f1b5e;
+  --paper: #ffffff;
+  --quantum: #86cdf5;
+  --cyber: #ffcc33;
+  --ai: #ff9ebb;
+  --robotics: #7ed6b2;
+  --field: var(--quantum);
+  --tint: color-mix(in srgb, var(--field) 24%, white);
+  --plain: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, sans-serif;
+  --expert: "STIX Two Text", "STIX Two", Cambria, Georgia, serif;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  /* Where .wrap content starts, for full-width blocks that need to line up with it */
+  --edge: max(var(--gutter), calc((100vw - 78rem) / 2 + var(--gutter)));
+}
+
+/* Set data-subject on <body> or any block to give it that subject's colour */
+[data-subject="quantum"]  { --field: var(--quantum);  --tint: color-mix(in srgb, var(--quantum) 24%, white); }
+[data-subject="cyber"]    { --field: var(--cyber);    --tint: color-mix(in srgb, var(--cyber) 24%, white); }
+[data-subject="ai"]       { --field: var(--ai);       --tint: color-mix(in srgb, var(--ai) 24%, white); }
+[data-subject="robotics"] { --field: var(--robotics); --tint: color-mix(in srgb, var(--robotics) 24%, white); }
+
+/* ---------- Basics ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 var(--plain);
+}
+h1, h2, h3, p, ul, ol, dl, figure, fieldset { margin: 0; padding: 0; }
+p, li { text-wrap: pretty; }
+h1, h2, h3 { font-weight: 750; line-height: 1.1; text-wrap: balance; letter-spacing: -0.015em; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+a:hover { text-decoration-thickness: 0.16em; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 78rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+.for-screen-readers {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip { position: absolute; left: var(--gutter); top: -5rem; z-index: 1; padding: 0.75rem 1rem; background: var(--ink); color: white; }
+.skip:focus { top: 0.5rem; }
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem; padding: 0.5rem 1.25rem;
+  border: 2px solid var(--ink); border-radius: 0.5rem;
+  background: var(--ink); color: white;
+  font: 650 1.0625rem/1.2 var(--plain); text-decoration: none; cursor: pointer;
+}
+.button:hover { background: #37319a; border-color: #37319a; }
+.button.quiet { background: transparent; color: var(--ink); }
+.button.quiet:hover { background: var(--ink); color: white; }
+.button:disabled { opacity: 0.4; cursor: default; background: transparent; color: var(--ink); border-color: var(--ink); }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ---------- Header and footer ---------- */
+
+.site-header { background: var(--field); }
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 0.25rem 2rem; padding-block: 1.1rem;
+}
+.wordmark { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.site-header nav a { padding-block: 0.6rem; font-size: 1.0625rem; text-decoration-color: transparent; }
+.site-header nav a:hover, .site-header nav a[aria-current] { text-decoration-color: currentColor; }
+
+.site-footer { background: var(--ink); color: white; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; padding-block: 2.5rem; }
+.site-footer p { max-width: 34rem; }
+.site-footer :focus-visible { outline-color: white; }
+
+/* ---------- Homepage: the translator ---------- */
+
+.hero { background: var(--field); transition: background-color 0.35s; }
+.hero .wrap { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 5vw, 3.5rem); }
+.hero h1 { font-size: clamp(1.625rem, 3.2vw, 2.375rem); max-width: 28ch; }
+.who { margin-top: clamp(1.75rem, 5vw, 3.5rem); font-size: 1.125rem; }
+.say {
+  margin-top: 0.5rem; max-width: 24ch;
+  font: 500 clamp(2.125rem, 6.2vw, 4.75rem)/1.08 var(--expert);
+  letter-spacing: -0.02em;
+}
+.say span { transition: background-color 0.5s; }
+.say .plain { font-family: var(--plain); font-weight: 750; letter-spacing: -0.03em; }
+.say .just-changed { background: white; transition: none; }
+.hero .buttons { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+
+.switcher { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; }
+.switcher button {
+  min-height: 4.25rem; padding: 0.75rem var(--gutter) 0.75rem 1.25rem; border: 0; border-radius: 0;
+  background: var(--field); color: var(--ink);
+  font: 600 1.125rem/1.2 var(--plain); text-align: left; cursor: pointer;
+}
+.switcher button:first-child { padding-left: var(--edge); }
+.switcher button[aria-pressed="true"] { background: var(--ink); color: white; }
+.switcher button:not([aria-pressed="true"]):hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.switcher button:focus-visible { outline-offset: -6px; }
+.switcher button[aria-pressed="true"]:focus-visible { outline-color: white; }
+
+/* ---------- Homepage: lessons ---------- */
+
+.intro .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem 4rem; padding-block: clamp(3rem, 7vw, 5.5rem); }
+.intro h2 { font-size: clamp(1.875rem, 4vw, 3rem); }
+.intro p { max-width: 36rem; font-size: 1.25rem; }
+
+.lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; }
+.lessons li { background: var(--field); }
+.lessons a {
+  display: grid; grid-template-rows: auto 1fr; gap: 1.5rem; height: 100%;
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter); text-decoration: none;
+}
+.lessons li:nth-child(odd) a { padding-left: var(--edge); }
+.lessons a:focus-visible { outline-offset: -8px; }
+.lessons img { width: 100%; height: clamp(10rem, 21vw, 17rem); object-fit: contain; object-position: left center; }
+.lessons h3 { margin-top: 0.35rem; font-size: clamp(1.625rem, 3.1vw, 2.625rem); }
+.lessons a:hover h3 { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.12em; }
+.lessons .do { margin-top: 0.75rem; max-width: 32rem; }
+
+.help .wrap { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.help h2 { font-size: clamp(1.625rem, 3vw, 2.25rem); }
+.help p { margin-top: 0.75rem; max-width: 40rem; }
+
+/* ---------- Lesson pages ---------- */
+
+.lesson-top { background: var(--field); }
+.lesson-top .wrap {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: 2rem 4rem;
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+.lesson-top h1 { font-size: clamp(2.375rem, 6vw, 4.5rem); letter-spacing: -0.03em; }
+.lesson-top .short-answer { margin-top: 1.5rem; max-width: 38rem; font-size: clamp(1.1875rem, 1.8vw, 1.375rem); line-height: 1.5; }
+.lesson-top img { width: 100%; max-height: 19rem; }
+
+/* Heading in the left column, text in the right one */
+.part { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 41rem); gap: 0.75rem 4rem; padding-block: clamp(2.25rem, 5vw, 3.75rem); }
+.part + .part { padding-top: 0; }
+.part h2 { font-size: clamp(1.5rem, 2.4vw, 1.875rem); }
+.part-text > * + * { margin-top: 1.1rem; }
+.part-text > noscript + * { margin-top: 0; }
+.part-text ul, .part-text ol { padding-left: 1.35rem; }
+.part-text li + li { margin-top: 0.5rem; }
+.part-text li::marker { font-weight: 700; }
+
+/* A new expert word and what it means */
+.word { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 0.25rem 1.5rem; align-items: baseline; padding: 1.1rem 1.25rem; background: var(--field); }
+.word dfn { font: 600 1.5rem/1.15 var(--expert); }
+
+.part-text table { width: 100%; border-collapse: collapse; }
+.part-text th, .part-text td { padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid var(--ink); text-align: left; vertical-align: top; line-height: 1.4; }
+.part-text thead th { font-weight: 400; }
+.part-text tbody th { font-weight: 700; }
+
+/* ---------- Things to try ---------- */
+
+.try { background: var(--tint); }
+.try > .wrap { padding-block: clamp(2.25rem, 5vw, 4rem); }
+.try h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
+.try .how { margin-top: 0.75rem; max-width: 42rem; }
+.bench { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3.5rem; margin-top: 2rem; align-items: start; }
+.bench h3 { font-size: 1.25rem; }
+.status { font-size: 1.1875rem; line-height: 1.45; }
+.needs-js { margin-top: 1rem; font-weight: 650; }
+
+/* Rows that show how many, used in the qubit and chatbot lessons */
+.bar { position: relative; display: flex; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3rem; align-items: center; padding: 0.4rem 0.9rem; background: white; }
+.bar + .bar { margin-top: 0.4rem; }
+.bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--share, 0%); background: var(--field); transition: width 0.3s; }
+.bar > * { position: relative; }
+.bar b { font-size: 1.1875rem; }
+
+/* Qubit */
+.qubit-stage { display: grid; justify-items: center; gap: 1.25rem; }
+.qubit-stage svg { width: min(100%, 19rem); overflow: visible; }
+.qubit-stage .fill { transition: transform 0.35s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.qubit-stage .status { min-height: 3.6em; text-align: center; max-width: 24rem; }
+.qubit-controls > * + * { margin-top: 1.5rem; }
+.slider label { display: flex; justify-content: space-between; gap: 1rem; font-weight: 650; }
+.slider input { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.slider .ends { display: flex; justify-content: space-between; font-size: 1rem; }
+.qubit-controls .bars { margin-top: 0.75rem; }
+
+/* Phishing email */
+.bench.email-bench { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.email { background: white; border: 2px solid var(--ink); }
+.email-head { padding: 1rem 1.25rem; border-bottom: 2px solid var(--ink); }
+.email-head p + p { margin-top: 0.35rem; }
+.email-body { padding: 1.5rem 1.25rem; }
+.email-body > * + * { margin-top: 1.1rem; }
+.spot { padding: 0.1em 0.2em; margin: 0 -0.2em; border: 0; border-bottom: 2px dotted var(--ink); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.spot:hover { background: var(--tint); }
+.spot.found { background: var(--field); border-bottom-style: solid; }
+.spot.harmless { border-bottom-color: transparent; background: none; opacity: 0.75; }
+.spot.logo { font-size: 1.5rem; font-weight: 800; }
+.spot.fake-button { padding: 0.7rem 1.1rem; margin: 0; border: 2px solid var(--ink); background: var(--ink); color: white; font-weight: 650; }
+.spot.fake-button.found { background: var(--field); color: var(--ink); }
+.spot.small { font-size: 1rem; }
+.clues { list-style: none; margin-top: 1rem; }
+.clues li { padding-block: 0.9rem; border-top: 1px solid var(--ink); }
+.clues strong { display: block; }
+
+/* Web address, taken apart */
+.address { font-size: clamp(1rem, 2.2vw, 1.25rem); overflow-wrap: anywhere; }
+.address mark { background: var(--field); color: inherit; font-weight: 750; padding: 0.1em 0.15em; }
+
+/* Chatbot */
+.sentence { min-height: 2.5em; font-size: clamp(1.625rem, 3.6vw, 2.5rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
+.sentence .gap { display: inline-block; width: 2.2em; border-bottom: 0.09em solid var(--ink); }
+.chat-left > * + *, .chat-right > * + * { margin-top: 1rem; }
+.chat-left .status { min-height: 4.5em; }
+button.bar { border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+button.bar:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+.reading summary { cursor: pointer; font-weight: 650; padding-block: 0.5rem; }
+.reading ul { margin-top: 0.5rem; padding-left: 1.35rem; }
+
+/* Robot */
+.bench.robot-bench { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.room { width: 100%; background: var(--ink); touch-action: manipulation; }
+.room .ray { stroke: var(--robotics); stroke-opacity: 0.28; stroke-width: 1.5; }
+.room .dot { fill: var(--robotics); }
+.room .bump { stroke: var(--cyber); stroke-width: 7; stroke-linecap: round; }
+.room .thing, .room .thing-name, .room .glass { visibility: hidden; }
+.room .thing { fill: white; }
+.room .thing-name { fill: var(--ink); font: 650 17px var(--plain); text-anchor: middle; }
+.room .glass { fill: none; stroke: white; stroke-width: 3; stroke-dasharray: 7 6; }
+.room .glass-name { fill: white; }
+.room.lit .thing, .room.lit .thing-name, .room.lit .glass { visibility: visible; }
+.robot-side > * + * { margin-top: 1.4rem; }
+.robot-side .status { min-height: 5.8em; }
+.choice { border: 0; }
+.choice legend { padding: 0; font-weight: 650; }
+.choice label { display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; cursor: pointer; }
+input[type="radio"] { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--ink); }
+.pad { display: grid; grid-template-columns: repeat(3, 3.5rem); gap: 0.4rem; }
+.pad .button { min-height: 3.5rem; padding: 0; }
+.pad svg { width: 1.5rem; }
+.pad [data-move="up"] { grid-column: 2; }
+.pad [data-move="left"] { grid-column: 1; }
+.key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 0.75rem; font-size: 1rem; }
+.key span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.key svg { width: 1.1rem; background: var(--ink); }
+
+/* ---------- Check yourself ---------- */
+
+.question { border: 0; min-width: 0; }
+.part-text .question + .question { margin-top: 2.5rem; }
+.question legend { padding: 0; margin-bottom: 0.5rem; font-size: 1.1875rem; font-weight: 700; line-height: 1.35; }
+.question label { display: flex; align-items: center; gap: 0.8rem; min-height: 3rem; padding: 0.55rem 0.9rem; cursor: pointer; line-height: 1.4; }
+.question label:hover { background: var(--tint); }
+.question label:has(:checked) { background: var(--tint); }
+.question label.right { background: var(--field); }
+.question .verdict { margin-top: 0.6rem; padding-inline: 0.9rem; }
+
+.sources { font-size: 1.0625rem; }
+
+.next { background: var(--field); }
+.next a { display: block; padding-block: clamp(2rem, 5vw, 3.5rem); text-decoration: none; }
+.next a:hover strong { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.12em; }
+.next strong { display: block; font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 750; line-height: 1.1; letter-spacing: -0.02em; }
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 56rem) {
+  .part, .intro .wrap, .bench, .bench.email-bench, .bench.robot-bench { grid-template-columns: minmax(0, 1fr); }
+  .lesson-top .wrap { grid-template-columns: minmax(0, 1fr); }
+  .lesson-top img { max-height: 11rem; object-fit: contain; object-position: left; }
+}
+@media (max-width: 40rem) {
+  .lessons { grid-template-columns: minmax(0, 1fr); }
+  .switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .switcher button { min-height: 3.5rem; padding-inline: var(--gutter) 0.75rem; }
+  .site-header nav { gap: 0 1.1rem; }
+  .site-header nav a { font-size: 1rem; }
+  .word { grid-template-columns: minmax(0, 1fr); }
+  .part-text table, .part-text tbody, .part-text tr, .part-text th, .part-text td { display: block; }
+  .part-text thead { display: none; }
+  .part-text tr { padding-block: 0.9rem; border-bottom: 1px solid var(--ink); }
+  .part-text tbody th, .part-text td { padding: 0.1rem 0; border: 0; }
+  .part-text td::before { content: attr(data-label) ": "; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
