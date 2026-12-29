@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How do robots sense the world? | Plainfuture</title>
+  <meta name="description" content="Robots use sensors to turn touch, light and sound into numbers. Drive one across a dark room and see what it can miss.">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-subject="robotics">
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../../index.html">Plainfuture</a>
+      <nav aria-label="Subjects">
+        <a href="../../lessons/quantum-computing/what-is-a-qubit.html">Quantum computing</a>
+        <a href="../../lessons/cybersecurity/how-to-spot-a-phishing-email.html">Cybersecurity</a>
+        <a href="../../lessons/ai/how-chatbots-come-up-with-answers.html">AI</a>
+        <a href="../../lessons/robotics/how-robots-sense-the-world.html" aria-current="page">Robotics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="lesson-top">
+      <div class="wrap">
+        <div>
+          <h1>How do robots sense the world?</h1>
+          <p class="short-answer">With sensors: parts that turn touch, light, sound or movement into numbers a computer can use. Every kind of sensor misses something. So a robot compares several of them to work out what's around it and where it is.</p>
+        </div>
+        <img src="../../images/robotics.svg" alt="A small two-wheeled robot sending out waves toward a chair." width="400" height="300">
+      </div>
+    </div>
+
+    <section class="wrap part">
+      <h2>Sense, decide, act</h2>
+      <div class="part-text">
+        <p>A robot repeats three steps, often many times a second. It senses what's around it, decides what to do, and moves. Then it senses again, because moving changed things.</p>
+        <p class="word"><dfn>sensor</dfn> <span>A part that measures something in the world and reports it as numbers.</span></p>
+        <p>Those numbers are all it has. A robot vacuum doesn't see “a chair”. It gets “something solid, 14 inches away, slightly to the left.” Working out what that means is a separate job, done by software.</p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Five common sensors</h2>
+      <div class="part-text">
+        <table>
+          <thead><tr><th scope="col">Sensor</th><th scope="col">Works like</th><th scope="col">Can miss</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Touch sensor</th><td data-label="Works like">Your fingertips</td><td data-label="Can miss">Anything it isn't touching yet</td></tr>
+            <tr><th scope="row">Camera</th><td data-label="Works like">Your eyes</td><td data-label="Can miss">Things in the dark or in strong glare</td></tr>
+            <tr><th scope="row">Laser scanner</th><td data-label="Works like">A flashlight that measures how far its light travels</td><td data-label="Can miss">Clear glass, because light goes through it</td></tr>
+            <tr><th scope="row">Ultrasonic sensor</th><td data-label="Works like">A bat listening for echoes</td><td data-label="Can miss">Fine detail, and soft things that soak up sound</td></tr>
+            <tr><th scope="row">Motion sensor</th><td data-label="Works like">The balance sense in your inner ear</td><td data-label="Can miss">Slow drift, because small errors add up</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="try" id="try">
+      <div class="wrap">
+        <h2>Drive a robot in the dark</h2>
+        <p class="how">You can see only what the robot can sense. Get it to the charger on the right, using the arrow buttons or the arrow keys on your keyboard. Then change its sensors and try again.</p>
+        <noscript><p class="needs-js">This activity needs JavaScript turned on.</p></noscript>
+        <div class="bench robot-bench">
+          <div>
+            <svg class="room" id="room" viewBox="0 0 600 400" tabindex="0" role="application" aria-label="A dark room seen from above. Use the arrow keys to drive the robot.">
+              <g id="things"></g>
+              <g id="rays"></g>
+              <g id="dots"></g>
+              <g id="bumps"></g>
+              <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"><rect x="505" y="155" width="40" height="40" rx="6"/><path d="M528 161l-11 16h16l-11 16"/></g>
+              <g id="robot"><circle r="18" fill="white"/><circle cx="-6" cy="-3" r="3.500" fill="#1f1b5e"/><circle cx="6" cy="-3" r="3.500" fill="#1f1b5e"/></g>
+            </svg>
+            <p class="key" aria-hidden="true">
+              <span><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="4" fill="#7ed6b2"/></svg> Seen by the laser</span>
+              <span><svg viewBox="0 0 18 18"><path d="M4 9h10" stroke="#ffcc33" stroke-width="5" stroke-linecap="round"/></svg> Felt by touch</span>
+            </p>
+          </div>
+          <div class="robot-side">
+            <fieldset class="choice">
+              <legend>This robot has</legend>
+              <label><input type="radio" name="sensors" value="touch"> Touch only</label>
+              <label><input type="radio" name="sensors" value="laser" checked> A laser scanner only</label>
+              <label><input type="radio" name="sensors" value="both"> Both</label>
+            </fieldset>
+            <p class="status" id="robot-status" role="status"></p>
+            <div class="pad">
+                <button class="button quiet" type="button" data-move="up" aria-label="Move up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(0 12 12)" d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+                <button class="button quiet" type="button" data-move="left" aria-label="Move left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(270 12 12)" d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+                <button class="button quiet" type="button" data-move="down" aria-label="Move down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(180 12 12)" d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+                <button class="button quiet" type="button" data-move="right" aria-label="Move right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(90 12 12)" d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+            </div>
+            <div class="buttons">
+              <button class="button" type="button" id="lights">Turn on the lights</button>
+              <button class="button quiet" type="button" id="restart">Start over</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>What to notice</h2>
+      <div class="part-text">
+        <p>With touch only, the robot learns about the room one bump at a time. With the laser, it maps most of the room before it moves, and then gets stuck against glass that it can't detect. With both, it still bumps into the glass once, but now it knows something is there and can go around.</p>
+        <p>This is a real problem. Engineers who build indoor robots have to plan for glass doors and walls, often by adding a second kind of sensor.</p>
+        <p class="word"><dfn>sensor fusion</dfn> <span>Combining several sensors so that one can cover what another misses.</span></p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Working out where it is</h2>
+      <div class="part-text">
+        <p>Knowing that there's a wall ahead isn't much use if you don't know which wall. So many robots draw a map as they go and find their own place on it at the same time. That's what a robot vacuum is doing when its app shows you the shape of your living room.</p>
+        <p>Each new reading corrects the last guess. If the wheels say the robot has rolled ten feet but the laser says the wall is only eight feet closer, the wheels probably slipped.</p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Look for it around you</h2>
+      <div class="part-text">
+        <ul>
+          <li>Automatic doors notice you walking up to them.</li>
+          <li>Parking sensors beep faster as you get closer to something.</li>
+          <li>Your phone turns its screen when you tip it sideways, using a motion sensor.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Check yourself</h2>
+      <div class="part-text">
+        <noscript><p>These questions need JavaScript turned on.</p></noscript>
+        <fieldset class="question">
+          <legend>Why can a laser scanner miss a glass door?</legend>
+          <label><input type="radio" name="q1" data-right data-why="It measures whatever is behind the door and reports that the way is clear."> The light goes through the glass</label>
+          <label><input type="radio" name="q1" data-why="Temperature doesn't matter here. The scanner measures light."> Glass is too cold to detect</label>
+          <label><input type="radio" name="q1" data-why="They work well indoors. Many robot vacuums use them."> Lasers only work outdoors</label>
+          <p class="verdict" role="status"></p>
+        </fieldset>
+        <fieldset class="question">
+          <legend>What is a sensor's job?</legend>
+          <label><input type="radio" name="q2" data-why="That's the software's job, once it has the readings."> Deciding where the robot should go</label>
+          <label><input type="radio" name="q2" data-why="Motors do that. A sensor only measures."> Moving the wheels</label>
+          <label><input type="radio" name="q2" data-right data-why="Everything else the robot does starts from those numbers."> Turning something in the world into numbers</label>
+          <p class="verdict" role="status"></p>
+        </fieldset>
+        <fieldset class="question">
+          <legend>Why give a robot more than one kind of sensor?</legend>
+          <label><input type="radio" name="q3" data-why="Sensors aren't charged separately. They all run at the same time."> So there's a spare while one charges</label>
+          <label><input type="radio" name="q3" data-right data-why="Where one has a blind spot, another may not."> Because each kind misses different things</label>
+          <label><input type="radio" name="q3" data-why="They can make it safer and more accurate. They don't add speed."> Because more sensors make it move faster</label>
+          <p class="verdict" role="status"></p>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Where this comes from</h2>
+      <div class="part-text">
+        <ul class="sources">
+          <li><a href="https://technav.ieee.org/topic/robot-sensing-systems/">Robot sensing systems</a>, from the IEEE, the engineers' professional association</li>
+          <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8749872/">Sensor Data Fusion for a Mobile Robot</a>, a 2021 study on detecting glass by combining sensors (technical)</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" data-subject="quantum" aria-label="Next lesson">
+      <a class="wrap" href="../../lessons/quantum-computing/what-is-a-qubit.html">Next lesson: quantum computing <strong>What is a qubit?</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Plainfuture explains emerging technology to people without a technical background.</p>
+      <p><a href="https://github.com/v-nguyenqc/plainfuture/issues">Report a mistake or a confusing explanation</a></p>
+    </div>
+  </footer>
+
+  <script src="../../js/quiz.js"></script>
+  <script src="../../js/robot.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is a qubit? | Plainfuture</title>
+  <meta name="description" content="A qubit can be a blend of 0 and 1 until you check it. Try checking one yourself, no math needed.">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-subject="quantum">
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../../index.html">Plainfuture</a>
+      <nav aria-label="Subjects">
+        <a href="../../lessons/quantum-computing/what-is-a-qubit.html" aria-current="page">Quantum computing</a>
+        <a href="../../lessons/cybersecurity/how-to-spot-a-phishing-email.html">Cybersecurity</a>
+        <a href="../../lessons/ai/how-chatbots-come-up-with-answers.html">AI</a>
+        <a href="../../lessons/robotics/how-robots-sense-the-world.html">Robotics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="lesson-top">
+      <div class="wrap">
+        <div>
+          <h1>What is a qubit?</h1>
+          <p class="short-answer">A qubit is the smallest piece of information in a quantum computer. An ordinary computer's bit is always either 0 or 1. A qubit can be a blend of the two, right up until you check it. Then you get a plain 0 or a plain 1.</p>
+        </div>
+        <img src="../../images/quantum-computing.svg" alt="A ball with 0 at the top and 1 at the bottom, and an arrow from its center pointing somewhere in between." width="400" height="300">
+      </div>
+    </div>
+
+    <section class="wrap part">
+      <h2>Start with an ordinary bit</h2>
+      <div class="part-text">
+        <p>Everything on your phone is stored as bits: photos, messages, this page. A bit works like a light switch. It's off or on, 0 or 1. You can look at it as often as you like, and looking never changes it.</p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>A qubit can be a blend</h2>
+      <div class="part-text">
+        <p>A qubit is a real, physical thing. It might be a single charged atom held in place, or a tiny electrical circuit kept extremely cold. Things that small follow the rules of quantum physics, and those rules allow something a light switch can't do. Until you check it, a qubit can be partly 0 and partly 1.</p>
+        <p class="word"><dfn>superposition</dfn> <span>A blend of 0 and 1. It lasts until the qubit is checked or disturbed.</span></p>
+        <p>The blend doesn't have to be even. It can lean toward 0 or toward 1, and the lean sets the odds of which one you'll see.</p>
+        <p>Checking is where it gets strange. It doesn't show you the blend. It forces the qubit to settle on 0 or 1, and the blend is gone.</p>
+        <p class="word"><dfn>measurement</dfn> <span>Checking a qubit. You get 0 or 1, and the blend ends.</span></p>
+      </div>
+    </section>
+
+    <section class="try" id="try">
+      <div class="wrap">
+        <h2>Check a qubit yourself</h2>
+        <p class="how">Set how far the blend leans, then check the qubit. Can you work out the lean from a single check?</p>
+        <noscript><p class="needs-js">This activity needs JavaScript turned on.</p></noscript>
+        <div class="bench">
+          <div class="qubit-stage">
+            <svg viewBox="0 0 220 220" role="img" aria-label="A circle that fills up as the qubit leans toward 1">
+              <defs><clipPath id="disc"><circle cx="110" cy="110" r="100"/></clipPath></defs>
+              <circle cx="110" cy="110" r="100" fill="white"/>
+              <g clip-path="url(#disc)"><rect class="fill" id="fill" x="10" y="10" width="200" height="200" fill="#1f1b5e" transform-origin="0 0"/></g>
+              <circle cx="110" cy="110" r="100" fill="none" stroke="#1f1b5e" stroke-width="6"/>
+              <text id="digit" x="110" y="144" text-anchor="middle" font-size="100" font-weight="750"></text>
+            </svg>
+            <p class="status" id="qubit-status" role="status"></p>
+            <div class="buttons">
+              <button class="button" type="button" id="check">Check the qubit</button>
+              <button class="button quiet" type="button" id="fresh">Make a fresh blend</button>
+            </div>
+          </div>
+          <div class="qubit-controls">
+            <div class="slider">
+              <label for="lean"><span>Lean of the blend</span> <span id="lean-text">70% chance of 1</span></label>
+              <input type="range" id="lean" min="0" max="100" step="5" value="70">
+              <div class="ends"><span>Always 0</span><span>Always 1</span></div>
+            </div>
+            <div>
+              <h3>What you've seen so far</h3>
+              <div class="bars">
+                <div class="bar" id="row-0"><b>0</b><span></span></div>
+                <div class="bar" id="row-1"><b>1</b><span></span></div>
+              </div>
+              <p id="total" style="margin-top:0.6rem"></p>
+            </div>
+            <button class="button quiet" type="button" id="many">Check 100 fresh qubits</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>What to notice</h2>
+      <div class="part-text">
+        <p>One check tells you almost nothing. You see a 0 or a 1, never “70%”. The lean only shows up when you prepare the same blend many times and count.</p>
+        <p>The circle in the activity shows you the blend because this is a simulation. With a real qubit, nobody gets to see it.</p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Isn't that just a coin toss?</h2>
+      <div class="part-text">
+        <p>A spinning coin is a good first picture. It isn't heads or tails until it lands, and you can't predict which. But it leaves out the most useful part.</p>
+        <p>Quantum blends can combine like ripples on a pond. Where two ripples line up, they grow. Where they don't, they cancel out. A coin can't do that.</p>
+        <p class="word"><dfn>interference</dfn> <span>Blends adding together or canceling out, like ripples.</span></p>
+        <p>A program for a quantum computer is arranged so that paths to wrong answers cancel and paths to right answers grow. So it's a myth that a quantum computer simply tries every answer at once and reads off the best one. Checking gives you just one result, and the hard work is making the right one likely.</p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>What are qubits good for?</h2>
+      <div class="part-text">
+        <p>Certain hard problems. Researchers hope to use quantum computers to simulate molecules, which could help with new medicines and materials. A large enough one could also break some of the encryption that protects data today. That's why the US standards agency, NIST, published replacement encryption methods in 2024.</p>
+        <p>They won't replace your laptop, and they won't make email or video any faster. They're also hard to build. Heat, stray signals and tiny vibrations can ruin a blend, so today's machines still make far more mistakes than ordinary computers.</p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Check yourself</h2>
+      <div class="part-text">
+        <noscript><p>These questions need JavaScript turned on.</p></noscript>
+        <fieldset class="question">
+          <legend>You check a qubit that's an even blend of 0 and 1. What do you see?</legend>
+          <label><input type="radio" name="q1" data-why="Checking never shows you the blend. It gives a plain 0 or a plain 1."> A number halfway between, like 0.5</label>
+          <label><input type="radio" name="q1" data-right data-why="Half the time you'd get 0, and half the time you'd get 1."> Either 0 or 1</label>
+          <label><input type="radio" name="q1" data-why="The blend ends the moment you check, so you only ever see one of them."> 0 and 1 together</label>
+          <p class="verdict" role="status"></p>
+        </fieldset>
+        <fieldset class="question">
+          <legend>You check that same qubit again straight away. What happens?</legend>
+          <label><input type="radio" name="q2" data-right data-why="The first check ended the blend, so there's nothing left to be uncertain about."> You get the same answer</label>
+          <label><input type="radio" name="q2" data-why="That would need a fresh blend. This qubit has already settled."> You get a new random answer</label>
+          <label><input type="radio" name="q2" data-why="Nothing flips it. It stays on the answer it settled on."> You always get the opposite</label>
+          <p class="verdict" role="status"></p>
+        </fieldset>
+        <fieldset class="question">
+          <legend>Why won't a quantum computer replace your laptop?</legend>
+          <label><input type="radio" name="q3" data-why="They can. A qubit can be all 0, all 1 or a blend."> Qubits can't hold a 0 or a 1</label>
+          <label><input type="radio" name="q3" data-why="Early ones already exist. They're just small and make a lot of errors."> They'll never be possible to build</label>
+          <label><input type="radio" name="q3" data-right data-why="For everyday jobs like email and video, they offer no advantage."> They only help with certain kinds of problems</label>
+          <p class="verdict" role="status"></p>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Where this comes from</h2>
+      <div class="part-text">
+        <ul class="sources">
+          <li><a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">Quantum Computing Explained</a>, from the US National Institute of Standards and Technology (NIST)</li>
+          <li><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">First finalized post-quantum encryption standards</a>, NIST's announcement from August 2024</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" data-subject="cyber" aria-label="Next lesson">
+      <a class="wrap" href="../../lessons/cybersecurity/how-to-spot-a-phishing-email.html">Next lesson: cybersecurity <strong>How do you spot a phishing email?</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Plainfuture explains emerging technology to people without a technical background.</p>
+      <p><a href="https://github.com/v-nguyenqc/plainfuture/issues">Report a mistake or a confusing explanation</a></p>
+    </div>
+  </footer>
+
+  <script src="../../js/quiz.js"></script>
+  <script src="../../js/qubit.js"></script>
+</body>
+</html>

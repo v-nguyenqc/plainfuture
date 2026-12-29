@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plainfuture: tomorrow's technology, explained for everyone</title>
+  <meta name="description" content="Short, beginner-friendly lessons on quantum computing, cybersecurity, AI and robotics. No technical background needed.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-subject="quantum">
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Plainfuture</a>
+      <nav aria-label="Subjects">
+        <a href="lessons/quantum-computing/what-is-a-qubit.html">Quantum computing</a>
+        <a href="lessons/cybersecurity/how-to-spot-a-phishing-email.html">Cybersecurity</a>
+        <a href="lessons/ai/how-chatbots-come-up-with-answers.html">AI</a>
+        <a href="lessons/robotics/how-robots-sense-the-world.html">Robotics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" data-subject="quantum">
+      <div class="wrap">
+        <h1>Tomorrow's technology, explained for everyone</h1>
+        <p class="who" id="who">An expert would say:</p>
+        <p class="say" id="say">A qubit exists in a superposition of basis states until measurement.</p>
+        <p class="for-screen-readers" id="announce" role="status"></p>
+        <noscript><p class="who">In plain words: a quantum bit can be a blend of 0 and 1 until you check it.</p></noscript>
+        <div class="buttons">
+          <button class="button" type="button" id="translate" data-js-only hidden>Say it in plain words</button>
+          <a class="button quiet" id="lesson-link" href="lessons/quantum-computing/what-is-a-qubit.html">Learn what a qubit is</a>
+        </div>
+      </div>
+      <div class="switcher" role="group" aria-label="Choose a subject" data-js-only hidden>
+        <button type="button" data-subject="quantum" aria-pressed="true">Quantum computing</button>
+        <button type="button" data-subject="cyber" aria-pressed="false">Cybersecurity</button>
+        <button type="button" data-subject="ai" aria-pressed="false">AI</button>
+        <button type="button" data-subject="robotics" aria-pressed="false">Robotics</button>
+      </div>
+    </section>
+
+    <section class="intro" id="lessons">
+      <div class="wrap">
+        <h2>Four questions to start with</h2>
+        <p>Each lesson takes about five minutes and answers one question. You get the short answer first, then something to try, then three questions to see if it stuck. There's no advanced math, no code and nothing to sign up for.</p>
+      </div>
+    </section>
+
+    <ul class="lessons">
+      <li data-subject="quantum">
+        <a href="lessons/quantum-computing/what-is-a-qubit.html">
+          <img src="images/quantum-computing.svg" alt="" width="300" height="262">
+          <div>
+            <p>Quantum computing</p>
+            <h3>What is a qubit?</h3>
+            <p class="do">Set up a qubit, check it, and find out why one look is never enough.</p>
+          </div>
+        </a>
+      </li>
+      <li data-subject="cyber">
+        <a href="lessons/cybersecurity/how-to-spot-a-phishing-email.html">
+          <img src="images/cybersecurity.svg" alt="" width="300" height="262">
+          <div>
+            <p>Cybersecurity</p>
+            <h3>How do you spot a phishing email?</h3>
+            <p class="do">Search a suspicious delivery email for the five things that give it away.</p>
+          </div>
+        </a>
+      </li>
+      <li data-subject="ai">
+        <a href="lessons/ai/how-chatbots-come-up-with-answers.html">
+          <img src="images/ai.svg" alt="" width="300" height="262">
+          <div>
+            <p>AI</p>
+            <h3>How does a chatbot come up with its answers?</h3>
+            <p class="do">Write with a tiny chatbot that has read only twelve sentences, and catch it making things up.</p>
+          </div>
+        </a>
+      </li>
+      <li data-subject="robotics">
+        <a href="lessons/robotics/how-robots-sense-the-world.html">
+          <img src="images/robotics.svg" alt="" width="300" height="262">
+          <div>
+            <p>Robotics</p>
+            <h3>How do robots sense the world?</h3>
+            <p class="do">Drive a robot across a dark room using only what its sensors tell it.</p>
+          </div>
+        </a>
+      </li>
+    </ul>
+
+    <section class="help">
+      <div class="wrap">
+        <h2>Did something not make sense?</h2>
+        <p>Then the explanation needs work, not you. <a href="https://github.com/v-nguyenqc/plainfuture/issues">Tell us which part lost you</a> and we'll work on making it clearer. Plainfuture is open to everyone, and corrections and new lessons are welcome.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Plainfuture explains emerging technology to people without a technical background.</p>
+      <p><a href="https://github.com/v-nguyenqc/plainfuture/issues">Report a mistake or a confusing explanation</a></p>
+    </div>
+  </footer>
+
+  <script src="js/home.js"></script>
+</body>
+</html>

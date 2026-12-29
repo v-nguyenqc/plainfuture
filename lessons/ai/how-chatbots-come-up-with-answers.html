@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How does a chatbot come up with its answers? | Plainfuture</title>
+  <meta name="description" content="A chatbot writes by predicting the next word, over and over. Try it with a tiny chatbot that has read twelve sentences.">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-subject="ai">
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../../index.html">Plainfuture</a>
+      <nav aria-label="Subjects">
+        <a href="../../lessons/quantum-computing/what-is-a-qubit.html">Quantum computing</a>
+        <a href="../../lessons/cybersecurity/how-to-spot-a-phishing-email.html">Cybersecurity</a>
+        <a href="../../lessons/ai/how-chatbots-come-up-with-answers.html" aria-current="page">AI</a>
+        <a href="../../lessons/robotics/how-robots-sense-the-world.html">Robotics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="lesson-top">
+      <div class="wrap">
+        <div>
+          <h1>How does a chatbot come up with its answers?</h1>
+          <p class="short-answer">It writes one small piece at a time. At each step it works out which words are likely to come next, picks one, and repeats. That makes it very good at sounding right, which isn't the same as being right.</p>
+        </div>
+        <img src="../../images/ai.svg" alt="A speech bubble with an unfinished sentence and three possible next words branching from the end." width="400" height="300">
+      </div>
+    </div>
+
+    <section class="wrap part">
+      <h2>First, it reads</h2>
+      <div class="part-text">
+        <p>Before you ever type a question, a chatbot is trained on an enormous amount of text: websites, books, discussions. Training works like a guessing game. The computer sees part of a sentence, guesses the next word, and compares its guess with the real one. Then it adjusts itself slightly and tries again, a huge number of times.</p>
+        <p class="word"><dfn>large language model</dfn> <span>The part of a chatbot that has learned, from lots of text, which words tend to follow which.</span></p>
+        <p>After that, people help train it further so it answers questions helpfully instead of just carrying on your sentence.</p>
+      </div>
+    </section>
+
+    <section class="try" id="try">
+      <div class="wrap">
+        <h2>Write with a very small chatbot</h2>
+        <p class="how">This one works right here on the page, and it has read only twelve sentences about space. Every sentence it read is true. See if everything it writes is true.</p>
+        <noscript><p class="needs-js">This activity needs JavaScript turned on.</p></noscript>
+        <div class="bench">
+          <div class="chat-left">
+            <p class="sentence" id="sentence"></p>
+            <p class="status" id="chat-status" role="status">Choose the first word, or let the bot pick.</p>
+            <div class="buttons">
+              <button class="button" type="button" id="finish">Write the whole sentence</button>
+              <button class="button quiet" type="button" id="pick">Pick one word</button>
+              <button class="button quiet" type="button" id="again">Start again</button>
+            </div>
+            <details class="reading">
+              <summary>Everything it has read</summary>
+              <ul id="reading-list"></ul>
+            </details>
+          </div>
+          <div class="chat-right">
+            <h3 id="options-title"></h3>
+            <div id="options"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>What to notice</h2>
+      <div class="part-text">
+        <p>Write a few whole sentences and you'll soon get a false one, such as “The sun is a planet.” It never read that. It read that the sun is a star, and that the earth and Mars are planets, and it joined the pieces. The result reads smoothly and is wrong.</p>
+        <p>You'll also get different sentences from the same starting point, because there's some chance in each pick. Real chatbots do this too, which is why the same question can get two different answers.</p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>How a real chatbot is different</h2>
+      <div class="part-text">
+        <p>Ours looks only at the last two words. A real one takes in the whole conversation, so it can stay on topic, follow instructions and keep track of who “she” is.</p>
+        <p>It has also learned from vastly more text, and it doesn't simply count words. It builds up patterns subtle enough to handle grammar, tone and a good deal of knowledge. Many chatbots can also search the web or run a calculation before they answer.</p>
+        <p class="word"><dfn>token</dfn> <span>The small pieces a chatbot really works in. A token can be a word, part of a word or a single character.</span></p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Why it sometimes makes things up</h2>
+      <div class="part-text">
+        <p>Predicting likely words usually gives you true statements, because true things get written down a lot. But nothing in that process checks the facts. When a chatbot doesn't have a good pattern to follow, it can still produce a smooth, confident answer.</p>
+        <p class="word"><dfn>hallucination</dfn> <span>When a chatbot states something false or invented as if it were a fact.</span></p>
+        <p>Be most careful with exact details: quotes, dates, statistics, legal cases, and the names of books or studies.</p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>How to use one well</h2>
+      <div class="part-text">
+        <ul>
+          <li>Give it something to work from. “Summarize this letter” is safer than “What does the law say?”</li>
+          <li>Ask where a claim comes from, then open the source and look.</li>
+          <li>For health, money or legal decisions, check with someone qualified.</li>
+          <li>Don't paste in passwords or anything private that you wouldn't want stored.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Check yourself</h2>
+      <div class="part-text">
+        <noscript><p>These questions need JavaScript turned on.</p></noscript>
+        <fieldset class="question">
+          <legend>How does a chatbot write an answer?</legend>
+          <label><input type="radio" name="q1" data-why="Some can search the web, but the writing itself is still done piece by piece."> It finds a page with the answer and copies it</label>
+          <label><input type="radio" name="q1" data-why="There's no list of ready answers. Each one is written fresh."> It chooses from answers that people wrote in advance</label>
+          <label><input type="radio" name="q1" data-right data-why="It picks a likely next piece, adds it, and repeats."> It predicts what comes next, one piece at a time</label>
+          <p class="verdict" role="status"></p>
+        </fieldset>
+        <fieldset class="question">
+          <legend>A chatbot gives you an exact quote with a name and a date. What now?</legend>
+          <label><input type="radio" name="q2" data-right data-why="Exact details are where made-up answers are hardest to notice."> Look the quote up somewhere else</label>
+          <label><input type="radio" name="q2" data-why="Being specific isn't evidence. It can invent a date as easily as a word."> Trust it, because it's so specific</label>
+          <label><input type="radio" name="q2" data-why="It might say yes, or apologize for a correct answer. Neither settles it."> Ask the same chatbot if it's sure</label>
+          <p class="verdict" role="status"></p>
+        </fieldset>
+        <fieldset class="question">
+          <legend>Why might the same question get two different answers?</legend>
+          <label><input type="radio" name="q3" data-why="Nobody is writing them by hand."> Someone edits the answers in between</label>
+          <label><input type="radio" name="q3" data-right data-why="A different early word can lead to a quite different answer."> There's some chance in which word gets picked</label>
+          <label><input type="radio" name="q3" data-why="A new conversation usually has no idea what it told you in the last one."> It's trying not to repeat itself</label>
+          <p class="verdict" role="status"></p>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <h2>Where this comes from</h2>
+      <div class="part-text">
+        <ul class="sources">
+          <li><a href="https://cset.georgetown.edu/article/the-surprising-power-of-next-word-prediction-large-language-models-explained-part-1/">The Surprising Power of Next Word Prediction</a>, from Georgetown University's Center for Security and Emerging Technology</li>
+          <li><a href="https://developers.google.com/machine-learning/crash-course/llm/transformers">What's a large language model?</a>, from Google's Machine Learning Crash Course (more technical)</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" data-subject="robotics" aria-label="Next lesson">
+      <a class="wrap" href="../../lessons/robotics/how-robots-sense-the-world.html">Next lesson: robotics <strong>How do robots sense the world?</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Plainfuture explains emerging technology to people without a technical background.</p>
+      <p><a href="https://github.com/v-nguyenqc/plainfuture/issues">Report a mistake or a confusing explanation</a></p>
+    </div>
+  </footer>
+
+  <script src="../../js/quiz.js"></script>
+  <script src="../../js/chatbot.js"></script>
+</body>
+</html>
