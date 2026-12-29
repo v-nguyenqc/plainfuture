@@ -1,8 +1,6 @@
 # plainfuture
 Tomorrow's technology, explained for everyone: quantum computing, cybersecurity, AI and robotics.
 
-**Tomorrow's technology, in plain language.**
-
 Plainfuture is a website where anyone can learn about quantum computing, cybersecurity, AI and robotics. It's written for curious beginners, so you don't need a technical background.
 
 ## What you can learn
