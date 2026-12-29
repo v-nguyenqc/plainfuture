@@ -1,7 +1,8 @@
-# plainfuture
-Tomorrow's technology, explained for everyone: quantum computing, cybersecurity, AI and robotics.
+# Plainfuture
 
-Plainfuture is a website where anyone can learn about quantum computing, cybersecurity, AI and robotics. It's written for curious beginners, so you don't need a technical background.
+Technology explained clearly for everyone. Learn the foundations of quantum computing, cybersecurity, AI and robotics—without a technical background.
+
+Plainfuture is a beginner-friendly website for curious people who want to understand how emerging technology works. The lessons focus on clear explanations, practical examples and essential concepts rather than advanced math or code.
 
 ## What you can learn
 
@@ -12,9 +13,9 @@ Plainfuture is a website where anyone can learn about quantum computing, cyberse
 | AI | How does a chatbot come up with its answers? |
 | Robotics | How do robots sense the world? |
 
-## Status
+## Project status
 
-Plainfuture is just getting started. The homepage and the first four lessons come next:
+Plainfuture is just getting started. The first lessons and the homepage are planned next:
 
 - [ ] Homepage
 - [ ] Quantum computing lesson
@@ -24,9 +25,9 @@ Plainfuture is just getting started. The homepage and the first four lessons com
 
 ## Project layout
 
-This is the planned structure:
+The planned website structure is:
 
-```
+```text
 plainfuture/
 ├── index.html
 ├── css/
@@ -39,14 +40,31 @@ plainfuture/
     └── robotics/
 ```
 
-## View the site on your computer
+## View the site locally
 
-Once the homepage is added:
+Before the homepage is available, the lessons may not be visible in the browser as a complete website. Once `index.html` is added:
 
-1. Click **Code → Download ZIP** at the top of this page.
-2. Unzip the file.
+1. Click **Code → Download ZIP** on the repository page.
+2. Extract the downloaded ZIP file.
 3. Open `index.html` in your browser.
+
+No build tools or dependencies are required.
+
+## Contributing
+
+Contributions are welcome. You can help by:
+
+- Writing or improving beginner-friendly lessons
+- Checking examples and explanations for accuracy
+- Improving readability and accessibility
+- Finding and fixing typos or broken links
+
+To contribute, open an issue or submit a pull request that describes the change and the page it affects.
 
 ## Feedback
 
-Found a mistake, or an explanation that isn't clear? Please open an issue and say which page it's on.
+Found a mistake or a confusing explanation? Please open an issue and include:
+
+- The page or section that needs improvement
+- What you found unclear or inaccurate
+- Any suggested correction or example
